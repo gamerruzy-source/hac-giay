@@ -1037,7 +1037,7 @@
   <header class="top-hud">
     <div class="brand-block">
       <h1 class="brand-title">Hạc Giấy</h1>
-      <p class="brand-subtitle">Chạm vào hạc để mở lời chúc bình an &amp; kỷ niệm nhỏ</p>
+      <p class="brand-subtitle">Chạm vào từng cánh hạc để mở những lời yêu thương anh gửi em</p>
     </div>
     <button id="progress-pill" class="progress-pill" type="button" title="Tiến độ mở hạc giấy">
       <span class="progress-dot"></span>
@@ -1059,7 +1059,7 @@
   </main>
 
   <!-- Gợi ý tương tác -->
-  <div class="hint-text">Rê chuột vào hạc để chậm lại • Kéo để xoay</div>
+  <div class="hint-text">Rê chuột vào hạc để chậm lại • Kéo để xoay không gian 3D</div>
 
   <!-- Nút Setting & Bảng Menu Xổ Ra ở góc phải phía dưới -->
   <div id="setting-wrapper" class="setting-wrapper">
@@ -1134,7 +1134,7 @@
   <div id="wish-modal" class="modal-overlay" aria-hidden="true">
     <div class="origami-card">
       <div class="card-header">
-        <span id="wish-badge" class="card-badge">✨ Lời Chúc Bình An</span>
+        <span id="wish-badge" class="card-badge">💖 Lời Yêu Thương</span>
         <span id="wish-index" class="card-index">Hạc #1 / 9</span>
       </div>
       <h2 id="wish-title" class="card-title">Tiêu đề lời chúc</h2>
@@ -1156,23 +1156,23 @@
         <span class="card-badge">🕊 Gấp Thêm Hạc Giấy</span>
         <span class="card-index">Lưu tự động</span>
       </div>
-      <h2 class="card-title">Gửi Một Lời Nhắn Lên Vòng Xoay</h2>
+      <h2 class="card-title">Gửi Thêm Một Lời Yêu Thương</h2>
       <form id="add-crane-form">
         <div class="form-group">
           <label class="form-label" for="input-category">Loại thông điệp</label>
           <select id="input-category" class="form-select">
-            <option value="Lời Chúc Bình An">✨ Lời Chúc Bình An</option>
-            <option value="Kỷ Niệm Nhỏ">🌙 Kỷ Niệm Nhỏ</option>
-            <option value="Món Quà Tinh Thần">🎁 Món Quà Tinh Thần</option>
+            <option value="Lời Yêu Thương">💖 Lời Yêu Thương</option>
+            <option value="Kỷ Niệm Của Hai Đứa">🌙 Kỷ Niệm Của Hai Đứa</option>
+            <option value="Lời Hứa Dành Cho Em">💌 Lời Hứa Dành Cho Em</option>
           </select>
         </div>
         <div class="form-group">
           <label class="form-label" for="input-title">Tên cánh hạc / Tiêu đề ngắn</label>
-          <input id="input-title" class="form-input" type="text" maxlength="46" placeholder="Ví dụ: Đêm mưa nghe nhạc cùng nhau..." required />
+          <input id="input-title" class="form-input" type="text" maxlength="46" placeholder="Ví dụ: Thương em thật nhiều..." required />
         </div>
         <div class="form-group">
           <label class="form-label" for="input-message">Lời nhắn ẩn trong nếp gấp</label>
-          <textarea id="input-message" class="form-textarea" maxlength="420" placeholder="Viết điều dịu dàng bạn muốn gửi gắm..." required></textarea>
+          <textarea id="input-message" class="form-textarea" maxlength="420" placeholder="Viết những lời yêu thương chân thành anh muốn gửi em..." required></textarea>
         </div>
         <div class="form-group">
           <label class="form-label">Chọn màu giấy Origami</label>
@@ -1190,14 +1190,12 @@
   <div id="finale-modal" class="modal-overlay" aria-hidden="true">
     <div class="origami-card finale-card">
       <div class="finale-icon">🕊✨</div>
-      <h2 class="card-title">Bầu Trời Ngàn Hạc Đã Thắp Sáng</h2>
-      <p class="card-message">
-        Cảm ơn bạn đã kiên nhẫn mở từng nếp gấp nhỏ trên vòng xoay ánh sáng này.
-        Người ta nói gấp đủ một ngàn cánh hạc thì điều ước sẽ thành hiện thực — nhưng chỉ cần có một người luôn trân trọng những điều giản dị cùng bạn, thì mỗi ngày trôi qua đã là một điều kỳ diệu rồi.
-        Chúc bạn luôn an yên, ấm áp và rạng rỡ như ánh đèn đêm nay.
-      </p>
+      <h2 class="card-title">Bầu Trời Ngàn Hạc Dành Riêng Cho Em</h2>
+      <p class="card-message">Cảm ơn em đã mở hết từng cánh hạc nhỏ mang theo tình cảm của anh.
+Người ta nói gấp đủ một ngàn cánh hạc thì điều ước sẽ thành hiện thực — còn điều ước lớn nhất của anh lúc này rất giản dị: mong em luôn khỏe mạnh, luôn cười thật tươi, và cho phép anh được ở bên chăm sóc, yêu thương em thật lâu.
+Yêu em nhiều hơn những gì anh có thể viết hết trong từng nếp giấy này.</p>
       <div class="card-actions" style="justify-content: center;">
-        <button type="button" id="btn-close-finale" class="btn-gold">Giữ Mãi Khoảnh Khắc Này</button>
+        <button type="button" id="btn-close-finale" class="btn-gold">Giữ Mãi Yêu Thương Này 💖</button>
       </div>
     </div>
   </div>
@@ -1228,65 +1226,65 @@
       const DEFAULT_CRANES = [
         {
           id: 'c1',
-          category: 'Lời Chúc Bình An',
-          title: 'Một Ngày Thật Dịu Dàng',
-          message: 'Mong rằng dù hôm nay bên ngoài có bận rộn đến đâu, trong lòng bạn vẫn luôn có một góc nhỏ thật êm ả để thở chậm lại, mỉm cười và thấy mọi thứ đều vừa vặn.',
+          category: 'Lời Yêu Thương',
+          title: 'Cảm Ơn Em Đã Đến',
+          message: 'Giữa thế giới rộng lớn và vội vã này, điều may mắn nhất của anh là được gặp em. Từ ngày có em bên cạnh, những ngày bình thường nhất cũng bỗng trở nên rực rỡ và đáng mong chờ hơn rất nhiều.',
           paper: 'theme'
         },
         {
           id: 'c2',
-          category: 'Kỷ Niệm Nhỏ',
-          title: 'Buổi Chiều Nắng Nghiêng',
-          message: 'Vẫn nhớ ánh nắng vàng nhẹ hắt qua ô cửa kính hôm ấy, hai ly nước mát trên bàn và những câu chuyện chẳng có mở đầu hay kết thúc — chỉ thấy thời gian trôi thật khẽ.',
+          category: 'Kỷ Niệm Của Hai Đứa',
+          title: 'Ánh Mắt & Nụ Cười Của Em',
+          message: 'Anh luôn thích cách em mỉm cười mỗi khi kể một chuyện nhỏ xíu trong ngày. Chỉ cần nhìn thấy em vui thôi, mọi mệt mỏi trong lòng anh tự nhiên tan biến lúc nào chẳng hay.',
           paper: 'theme'
         },
         {
           id: 'c3',
-          category: 'Món Quà Tinh Thần',
-          title: 'Phiếu Đổi Một Cái Ôm Ấm',
-          message: 'Cánh hạc này có giá trị vĩnh viễn: bất cứ khi nào bạn thấy mệt mỏi hay chênh vênh, hãy nhắn một câu thật ngắn — luôn có một cái ôm thật chặt và một bờ vai sẵn sàng dành cho bạn.',
+          category: 'Lời Hứa Dành Cho Em',
+          title: 'Bờ Vai Luôn Chờ Em',
+          message: 'Cánh hạc này là lời hứa không bao giờ hết hạn: bất cứ khi nào em thấy mệt, buồn hay yếu lòng, đừng giấu một mình nhé. Chỉ cần quay lại, luôn có vòng tay anh ở ngay phía sau chờ ôm em thật chặt.',
           paper: 'theme'
         },
         {
           id: 'c4',
-          category: 'Lời Chúc Bình An',
-          title: 'Giấc Ngủ Không Mộng Mị',
-          message: 'Đêm nay đừng mang những lo toan vào giấc ngủ nhé. Hãy để đàn hạc nhỏ này giữ hộ mọi suy nghĩ rối bời, để sáng mai thức dậy bạn tràn đầy năng lượng trong trẻo nhất.',
+          category: 'Lời Yêu Thương',
+          title: 'Thương Em Từ Điều Nhỏ Nhất',
+          message: 'Anh không chỉ thương em vào những ngày thật đẹp, mà còn thương cả những lúc em dỗi hờn vu vơ, những lúc em buồn ngủ gật gù hay những khi em cố tỏ ra mạnh mẽ. Tất cả những gì thuộc về em, anh đều trân trọng.',
           paper: 'theme'
         },
         {
           id: 'c5',
-          category: 'Kỷ Niệm Nhỏ',
-          title: 'Tiếng Cười Giữa Cơn Mưa',
-          message: 'Có những khoảnh khắc tưởng chừng vụn vặt — như lúc trú mưa vội dưới mái hiên mà vẫn cười rộ lên vì mấy chuyện ngô nghê — lại trở thành ánh đèn ấm nhất khi nhớ về.',
+          category: 'Kỷ Niệm Của Hai Đứa',
+          title: 'Bình Yên Là Khi Có Em',
+          message: 'Có những buổi tối chẳng cần đi đâu xa hay làm điều gì lớn lao, chỉ cần được ngồi cạnh nhau, nghe tiếng em nói chuyện linh tinh hoặc lặng yên nắm tay em — với anh, thế thôi đã là bình yên trọn vẹn rồi.',
           paper: 'theme'
         },
         {
           id: 'c6',
-          category: 'Món Quà Tinh Thần',
-          title: 'Bản Nhạc Riêng Cho Bạn',
-          message: 'Hãy thử mở mục Setting ở góc phải dưới và bật một bản Nhạc Tình Cảm, nhắm mắt 10 giây dưới dải đèn ấm áp này. Mọi áp lực rồi sẽ nhẹ bẫng như cánh giấy.',
+          category: 'Lời Hứa Dành Cho Em',
+          title: 'Giai Điệu Dành Riêng Cho Em',
+          message: 'Em thử mở mục Setting ở góc phải dưới và bật một bản Nhạc Tình Cảm lên nhé. Hãy nhắm mắt lại vài giây dưới ánh đèn này — hãy nhớ rằng dù cách xa hay gần kề, lòng anh vẫn luôn hướng về em.',
           paper: 'theme'
         },
         {
           id: 'c7',
-          category: 'Lời Chúc Bình An',
-          title: 'Vững Vàng Theo Cách Của Bạn',
-          message: 'Bạn không cần phải chạy đua với nhịp độ của bất kỳ ai. Cứ bước từng bước thật chắc theo nhịp tim của riêng mình — phiên bản hiện tại của bạn đã rất đáng tự hào rồi.',
+          category: 'Lời Yêu Thương',
+          title: 'Em Đã Rất Tuyệt Vời Rồi',
+          message: 'Em không cần phải hoàn hảo trong mắt bất kỳ ai cả, cứ là chính em thôi — dịu dàng, chân thành và đôi chút trẻ con. Trong mắt anh, em luôn là điều quý giá và đáng yêu nhất.',
           paper: 'theme'
         },
         {
           id: 'c8',
-          category: 'Kỷ Niệm Nhỏ',
-          title: 'Nếp Gấp Của Sự Kiên Nhẫn',
-          message: 'Mỗi con hạc giấy đều bắt đầu từ một tờ vuông phẳng phiu, qua nhiều lần gấp mới thành hình đôi cánh. Cũng giống như chúng ta, từng trải nghiệm nhỏ đều đang giúp ta bay cao hơn.',
+          category: 'Kỷ Niệm Của Hai Đứa',
+          title: 'Từng Nếp Gấp Của Tình Yêu',
+          message: 'Mỗi cánh hạc giấy đều cần sự tỉ mỉ để gấp nên hình hài, cũng như tình cảm anh dành cho em — được gom góp từ từng tin nhắn hỏi han, từng cái nắm tay và từng lần hai đứa cùng vượt qua chuyện nhỏ nhặt.',
           paper: 'theme'
         },
         {
           id: 'c9',
-          category: 'Món Quà Tinh Thần',
-          title: 'Ngọn Đèn Nhỏ Luôn Sáng',
-          message: 'Dù đường về có lúc tối trời hay ngược gió, hãy luôn nhớ rằng ở đâu đó vẫn có một ngọn đèn nhỏ ấm áp luôn chờ bạn quay về và lắng nghe mọi câu chuyện của bạn.',
+          category: 'Lời Hứa Dành Cho Em',
+          title: 'Đi Cùng Nhau Thật Lâu Nhé',
+          message: 'Anh không dám hứa những điều quá xa vời, anh chỉ hứa sẽ luôn kiên nhẫn lắng nghe em, yêu thương em nhiều hơn ngày hôm qua một chút, và cùng em đi qua thật nhiều mùa nắng mưa phía trước.',
           paper: 'theme'
         }
       ];
@@ -2308,9 +2306,15 @@
         const item = cranesData[currentModalIndex];
         if (!item) return;
 
-        const badgeIcon = item.category === 'Kỷ Niệm Nhỏ'
-          ? '🌙'
-          : (item.category === 'Món Quà Tinh Thần' ? '🎁' : '✨');
+        const badgeIcons = {
+          'Lời Yêu Thương': '💖',
+          'Kỷ Niệm Của Hai Đứa': '🌙',
+          'Lời Hứa Dành Cho Em': '💌',
+          'Kỷ Niệm Nhỏ': '🌙',
+          'Món Quà Tinh Thần': '🎁',
+          'Lời Chúc Bình An': '✨'
+        };
+        const badgeIcon = badgeIcons[item.category] || '💖';
 
         wishBadge.textContent = `${badgeIcon} ${item.category}`;
         wishIndexEl.textContent = `Hạc #${currentModalIndex + 1} / ${cranesData.length}`;
