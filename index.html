@@ -1,0 +1,2484 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Đàn Hạc Giấy Origami Phát Sáng &amp; Dải Đèn Treo 3D</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. BIẾN MÀU SẮC & 4 CHỦ ĐỀ ÁNH SÁNG
+       ========================================================================== */
+    :root {
+      /* Chủ đề 1: Đêm Vàng Ấm */
+      --bg-top: #070816;
+      --bg-mid: #16122c;
+      --bg-bot: #2c182f;
+      --ambient-glow: rgba(255, 198, 120, 0.18);
+      --nebula-1: rgba(255, 184, 108, 0.08);
+      --nebula-2: rgba(255, 138, 128, 0.07);
+
+      --crane-primary: #ffe6bd;
+      --crane-secondary: #ffba6b;
+      --crane-deep: #d6763e;
+      --crane-glow: rgba(255, 196, 112, 0.78);
+      --crane-opened-glow: rgba(255, 228, 138, 0.96);
+
+      --bulb-1: #ffd180;
+      --bulb-2: #ffab91;
+      --bulb-3: #ffe0b2;
+      --bulb-4: #f48fb1;
+
+      --glass-bg: rgba(16, 14, 34, 0.78);
+      --glass-border: rgba(255, 224, 178, 0.22);
+      --text-main: #fdf6ec;
+      --text-muted: rgba(253, 246, 236, 0.72);
+      --accent: #ffca7a;
+
+      --font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      --font-sans: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    /* Chủ đề 2: Hoàng Hôn Hồng Tím */
+    body[data-theme="rose"] {
+      --bg-top: #12081e;
+      --bg-mid: #281235;
+      --bg-bot: #471a3d;
+      --ambient-glow: rgba(255, 148, 186, 0.2);
+      --nebula-1: rgba(255, 130, 175, 0.1);
+      --nebula-2: rgba(186, 120, 255, 0.09);
+
+      --crane-primary: #ffe4ee;
+      --crane-secondary: #ff9bb8;
+      --crane-deep: #cf5684;
+      --crane-glow: rgba(255, 148, 184, 0.8);
+      --crane-opened-glow: rgba(255, 218, 168, 0.96);
+
+      --bulb-1: #ffb3c6;
+      --bulb-2: #ffd6a5;
+      --bulb-3: #ff8fab;
+      --bulb-4: #e0aaff;
+      --accent: #ff9eb5;
+    }
+
+    /* Chủ đề 3: Ánh Trăng Xanh */
+    body[data-theme="moonlight"] {
+      --bg-top: #040917;
+      --bg-mid: #0b1936;
+      --bg-bot: #142a4f;
+      --ambient-glow: rgba(130, 200, 255, 0.18);
+      --nebula-1: rgba(100, 185, 255, 0.1);
+      --nebula-2: rgba(162, 155, 254, 0.08);
+
+      --crane-primary: #e6f4ff;
+      --crane-secondary: #89c4ff;
+      --crane-deep: #4678c4;
+      --crane-glow: rgba(137, 196, 255, 0.82);
+      --crane-opened-glow: rgba(255, 228, 145, 0.96);
+
+      --bulb-1: #bae6fd;
+      --bulb-2: #c7d2fe;
+      --bulb-3: #fef08a;
+      --bulb-4: #7dd3fc;
+      --accent: #93c5fd;
+    }
+
+    /* Chủ đề 4: Bắc Cực Quang */
+    body[data-theme="aurora"] {
+      --bg-top: #030d14;
+      --bg-mid: #09222e;
+      --bg-bot: #1a1840;
+      --ambient-glow: rgba(94, 234, 212, 0.18);
+      --nebula-1: rgba(45, 212, 191, 0.11);
+      --nebula-2: rgba(168, 85, 247, 0.1);
+
+      --crane-primary: #dcfff7;
+      --crane-secondary: #5eead4;
+      --crane-deep: #7c3aed;
+      --crane-glow: rgba(94, 234, 212, 0.8);
+      --crane-opened-glow: rgba(253, 224, 71, 0.95);
+
+      --bulb-1: #5eead4;
+      --bulb-2: #c084fc;
+      --bulb-3: #93c5fd;
+      --bulb-4: #fde68a;
+      --accent: #5eead4;
+    }
+
+    /* ==========================================================================
+       2. RESET & BỐ CỤC CHÍNH
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: var(--font-sans);
+      color: var(--text-main);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bot) 100%);
+      transition: background 1.2s ease;
+      user-select: none;
+      touch-action: none;
+    }
+
+    .ambient-backdrop {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 28%, var(--ambient-glow) 0%, transparent 58%),
+        radial-gradient(ellipse at 25% 75%, var(--nebula-1) 0%, transparent 55%),
+        radial-gradient(ellipse at 78% 68%, var(--nebula-2) 0%, transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+      transition: background 1s ease;
+    }
+
+    /* Canvas bầu trời sao & đom đóm phát sáng */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       3. THANH TIÊU ĐỀ & TIẾN ĐỘ MỞ HẠC (TOP HUD)
+       ========================================================================== */
+    .top-hud {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 16px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      z-index: 50;
+      pointer-events: none;
+      gap: 12px;
+    }
+
+    .brand-block {
+      pointer-events: auto;
+      max-width: 66%;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.08rem, 2.4vw, 1.6rem);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #fff9f0;
+      text-shadow: 0 2px 18px var(--crane-glow);
+      line-height: 1.25;
+    }
+
+    .brand-subtitle {
+      font-size: clamp(0.72rem, 1.3vw, 0.84rem);
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-weight: 300;
+    }
+
+    .progress-pill {
+      pointer-events: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-size: 0.8rem;
+      color: var(--text-main);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25);
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .progress-pill:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .progress-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+      animation: pulseSoft 2.4s infinite ease-in-out;
+    }
+
+    /* ==========================================================================
+       4. KHÔNG GIAN 3D & DẢI ĐÈN TREO PHÍA TRÊN
+       ========================================================================== */
+    .viewport-3d {
+      position: fixed;
+      inset: 0;
+      perspective: 1150px;
+      perspective-origin: 50% 46%;
+      z-index: 10;
+      overflow: hidden;
+      cursor: grab;
+    }
+
+    .viewport-3d:active {
+      cursor: grabbing;
+    }
+
+    .scene-3d {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    /* 3 lớp dải đèn dây treo (Fairy Lights) */
+    .garland-layer {
+      position: absolute;
+      top: -8px;
+      left: -6%;
+      width: 112%;
+      height: 190px;
+      pointer-events: none;
+    }
+
+    .garland-layer.back {
+      transform: translateZ(-220px) translateY(-10px) scale(1.18);
+      opacity: 0.6;
+      filter: blur(0.6px);
+    }
+
+    .garland-layer.mid {
+      transform: translateZ(-30px) translateY(4px);
+      opacity: 0.9;
+    }
+
+    .garland-layer.front {
+      transform: translateZ(100px) translateY(-14px) scale(0.94);
+      opacity: 0.95;
+    }
+
+    .garland-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .garland-wire {
+      fill: none;
+      stroke: rgba(255, 232, 200, 0.26);
+      stroke-width: 1.35;
+    }
+
+    .fairy-bulb {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      animation: bulbShimmer var(--dur, 3.2s) ease-in-out infinite alternate;
+      animation-delay: var(--delay, 0s);
+    }
+
+    .fairy-bulb::after {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      background: inherit;
+      filter: blur(6px);
+      opacity: 0.72;
+    }
+
+    .fairy-bulb.c1 { background: var(--bulb-1); box-shadow: 0 0 14px var(--bulb-1); }
+    .fairy-bulb.c2 { background: var(--bulb-2); box-shadow: 0 0 14px var(--bulb-2); }
+    .fairy-bulb.c3 { background: var(--bulb-3); box-shadow: 0 0 14px var(--bulb-3); }
+    .fairy-bulb.c4 { background: var(--bulb-4); box-shadow: 0 0 14px var(--bulb-4); }
+
+    @keyframes bulbShimmer {
+      0% { opacity: 0.45; transform: translate(-50%, -50%) scale(0.85); }
+      100% { opacity: 1; transform: translate(-50%, -50%) scale(1.22); }
+    }
+
+    /* ==========================================================================
+       5. VÒNG XOAY QUỸ ĐẠO HẠC GIẤY ORIGAMI 3D
+       ========================================================================== */
+    .orbit-stage {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .crane-anchor {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform-origin: top center;
+      will-change: transform, opacity;
+      cursor: pointer;
+      pointer-events: auto;
+    }
+
+    .crane-string {
+      position: relative;
+      width: 1.5px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, rgba(255, 235, 205, 0.05) 0%, rgba(255, 224, 178, 0.5) 70%, rgba(255, 245, 220, 0.92) 100%);
+      pointer-events: none;
+    }
+
+    .string-bead {
+      position: absolute;
+      left: 50%;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #fff6df;
+      box-shadow: 0 0 8px var(--crane-glow);
+      transform: translateX(-50%);
+      animation: pulseSoft 2.6s ease-in-out infinite alternate;
+    }
+
+    .crane-hit-area {
+      position: relative;
+      width: 112px;
+      height: 94px;
+      margin: -6px auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .crane-anchor:hover .crane-hit-area {
+      transform: scale(1.16) translateY(-5px);
+    }
+
+    .crane-aura {
+      position: absolute;
+      width: 86px;
+      height: 86px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--item-glow, var(--crane-glow)) 0%, transparent 70%);
+      filter: blur(11px);
+      opacity: 0.6;
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.4s ease, background 0.5s ease;
+    }
+
+    .crane-anchor:hover .crane-aura {
+      opacity: 0.95;
+      transform: scale(1.28);
+    }
+
+    .crane-anchor.is-opened .crane-aura {
+      background: radial-gradient(circle, var(--crane-opened-glow) 0%, rgba(255, 200, 100, 0.28) 45%, transparent 72%);
+      opacity: 0.88;
+      transform: scale(1.22);
+    }
+
+    .origami-crane {
+      position: relative;
+      width: 96px;
+      height: 78px;
+      transform-style: preserve-3d;
+      filter: drop-shadow(0 0 12px var(--item-glow, var(--crane-glow)));
+      transition: filter 0.45s ease;
+      will-change: transform;
+    }
+
+    .crane-anchor:hover .origami-crane {
+      filter: drop-shadow(0 0 22px var(--item-glow, var(--crane-glow))) brightness(1.12);
+    }
+
+    .crane-anchor.is-opened .origami-crane {
+      filter: drop-shadow(0 0 18px var(--crane-opened-glow));
+    }
+
+    body[data-theme="aurora"] .origami-crane {
+      animation: auroraHue 16s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraHue {
+      0% { filter: hue-rotate(-14deg) drop-shadow(0 0 14px var(--item-glow, var(--crane-glow))); }
+      100% { filter: hue-rotate(36deg) drop-shadow(0 0 16px var(--item-glow, var(--crane-glow))); }
+    }
+
+    .crane-part {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      pointer-events: none;
+    }
+
+    .crane-part svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .wing-right {
+      transform-origin: 48% 52%;
+      animation: wingFlapRight var(--flap-dur, 3.6s) ease-in-out infinite alternate;
+    }
+
+    .wing-left {
+      transform-origin: 48% 52%;
+      animation: wingFlapLeft var(--flap-dur, 3.6s) ease-in-out infinite alternate;
+    }
+
+    @keyframes wingFlapRight {
+      0% { transform: translateZ(4px) rotateX(16deg) rotateY(-12deg) rotateZ(-4deg); }
+      100% { transform: translateZ(8px) rotateX(34deg) rotateY(-20deg) rotateZ(7deg); }
+    }
+
+    @keyframes wingFlapLeft {
+      0% { transform: translateZ(-4px) rotateX(-16deg) rotateY(14deg) rotateZ(4deg); }
+      100% { transform: translateZ(-8px) rotateX(-30deg) rotateY(22deg) rotateZ(-7deg); }
+    }
+
+    .crane-label {
+      position: absolute;
+      bottom: -22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(14, 12, 28, 0.88);
+      border: 1px solid rgba(255, 224, 178, 0.28);
+      color: #fff6e8;
+      font-size: 0.68rem;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .crane-anchor:hover .crane-label {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==========================================================================
+       6. NÚT SETTING & BẢNG MENU XỔ LÊN (GÓC PHẢI PHÍA DƯỚI - Z-INDEX 9999)
+       ========================================================================== */
+    .setting-wrapper {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 9999;
+      pointer-events: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+    }
+
+    /* Bảng menu glassmorphism xổ lên phía trên nút Setting */
+    #setting-panel {
+      position: absolute;
+      bottom: calc(100% + 12px);
+      right: 0;
+      width: min(340px, calc(100vw - 32px));
+      max-height: calc(100vh - 110px);
+      overflow-y: auto;
+      transform-origin: bottom right;
+      padding: 16px;
+      border-radius: 22px;
+      background: rgba(16, 14, 34, 0.92);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+
+      /* Trạng thái đóng */
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(12px) scale(0.95);
+      transition: opacity 0.26s ease, transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.26s ease;
+    }
+
+    /* Trạng thái mở */
+    .setting-wrapper.is-open #setting-panel {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Nút Setting dạng viên thuốc kính mờ */
+    #setting-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.38), 0 0 18px rgba(255, 200, 120, 0.14);
+      transition: transform 0.25s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    #setting-btn:hover,
+    .setting-wrapper.is-open #setting-btn {
+      border-color: var(--accent);
+      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.48), 0 0 22px var(--crane-glow);
+      transform: translateY(-2px);
+    }
+
+    .setting-gear {
+      width: 17px;
+      height: 17px;
+      color: var(--accent);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .setting-wrapper.is-open .setting-gear {
+      transform: rotate(90deg);
+    }
+
+    .settings-section + .settings-section {
+      margin-top: 13px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .settings-section-title {
+      font-size: 0.69rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .settings-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7px;
+    }
+
+    .dock-btn {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.045);
+      color: var(--text-muted);
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 500;
+      padding: 8px 10px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 7px;
+      transition: all 0.22s ease;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .dock-btn:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .dock-btn.active {
+      color: #161124;
+      background: var(--accent);
+      border-color: transparent;
+      box-shadow: 0 0 16px var(--crane-glow);
+      font-weight: 600;
+    }
+
+    .dock-btn.full-width {
+      grid-column: 1 / -1;
+      justify-content: center;
+    }
+
+    .dock-btn.primary-action {
+      width: 100%;
+      justify-content: center;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: #fff8ee;
+      border-color: rgba(255, 214, 153, 0.45);
+      background: linear-gradient(135deg, rgba(255, 202, 122, 0.24) 0%, rgba(255, 160, 122, 0.18) 100%);
+    }
+
+    .dock-btn.primary-action:hover {
+      background: linear-gradient(135deg, rgba(255, 202, 122, 0.38) 0%, rgba(255, 160, 122, 0.3) 100%);
+      border-color: var(--accent);
+      box-shadow: 0 0 18px rgba(255, 202, 122, 0.28);
+    }
+
+    /* Hàng nút Nhạc Tình Cảm & 4 thẻ chọn bài */
+    .romantic-music-row {
+      display: flex;
+      gap: 7px;
+      margin-top: 7px;
+    }
+
+    .dock-btn.romantic-btn {
+      flex: 1;
+      justify-content: flex-start;
+      border-color: rgba(255, 158, 181, 0.3);
+      background: linear-gradient(135deg, rgba(255, 158, 181, 0.14) 0%, rgba(192, 132, 252, 0.1) 100%);
+      color: #ffe8ef;
+    }
+
+    .dock-btn.romantic-btn:hover {
+      border-color: rgba(255, 158, 181, 0.58);
+      background: linear-gradient(135deg, rgba(255, 158, 181, 0.24) 0%, rgba(192, 132, 252, 0.18) 100%);
+    }
+
+    .dock-btn.romantic-btn.active {
+      color: #1c1024;
+      background: linear-gradient(135deg, #ff9eb5 0%, #ffd1a9 100%);
+      border-color: transparent;
+      box-shadow: 0 0 18px rgba(255, 158, 181, 0.55);
+      font-weight: 600;
+    }
+
+    .dock-btn.romantic-next-btn {
+      flex-shrink: 0;
+      padding: 8px 11px;
+      border-color: rgba(255, 158, 181, 0.25);
+    }
+
+    .romantic-playlist {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .track-chip {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.04);
+      color: rgba(253, 246, 236, 0.74);
+      font-family: var(--font-sans);
+      font-size: 0.7rem;
+      padding: 6px 8px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: left;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: all 0.22s ease;
+    }
+
+    .track-chip:hover {
+      color: #fff;
+      background: rgba(255, 158, 181, 0.15);
+      border-color: rgba(255, 158, 181, 0.35);
+    }
+
+    .track-chip.active {
+      color: #ffe2ea;
+      background: rgba(255, 158, 181, 0.24);
+      border-color: rgba(255, 158, 181, 0.65);
+      font-weight: 500;
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .hint-text {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      font-size: 0.73rem;
+      color: rgba(253, 246, 236, 0.54);
+      letter-spacing: 0.02em;
+      text-align: center;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       7. MODAL THẺ THƯ ORIGAMI, THÊM HẠC & FINALE (Z-INDEX 10000)
+       ========================================================================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(6, 5, 16, 0.68);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.32s ease;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .origami-card {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      border-radius: 24px;
+      padding: 28px 26px 24px;
+      background: linear-gradient(145deg, rgba(30, 24, 52, 0.96) 0%, rgba(18, 15, 36, 0.98) 100%);
+      border: 1px solid rgba(255, 224, 178, 0.28);
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.58),
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        0 0 40px rgba(255, 196, 118, 0.14);
+      transform: perspective(900px) rotateX(16deg) scale(0.9) translateY(18px);
+      opacity: 0;
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+      overflow: hidden;
+    }
+
+    .modal-overlay.open .origami-card {
+      transform: perspective(900px) rotateX(0deg) scale(1) translateY(0);
+      opacity: 1;
+    }
+
+    .origami-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 90px;
+      height: 90px;
+      background: linear-gradient(225deg, rgba(255, 224, 178, 0.14) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .card-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 500;
+      color: var(--accent);
+      background: rgba(255, 202, 122, 0.12);
+      border: 1px solid rgba(255, 202, 122, 0.28);
+    }
+
+    .card-index {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.28rem, 3.2vw, 1.62rem);
+      font-weight: 600;
+      color: #fff9f0;
+      line-height: 1.35;
+      margin-bottom: 14px;
+    }
+
+    .card-message {
+      font-size: 0.95rem;
+      line-height: 1.75;
+      color: rgba(253, 246, 236, 0.88);
+      font-weight: 300;
+      margin-bottom: 22px;
+      white-space: pre-line;
+    }
+
+    .card-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .nav-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-soft {
+      appearance: none;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-soft:hover {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 224, 178, 0.4);
+    }
+
+    .btn-gold {
+      appearance: none;
+      border: none;
+      background: linear-gradient(135deg, #ffd180 0%, #ffab66 100%);
+      color: #1c1226;
+      font-family: var(--font-sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(255, 184, 108, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(255, 184, 108, 0.5);
+    }
+
+    /* Form treo thêm hạc */
+    .form-group {
+      margin-bottom: 13px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 224, 178, 0.22);
+      background: rgba(10, 8, 22, 0.65);
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.25s ease;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--accent);
+    }
+
+    .form-textarea {
+      resize: vertical;
+      min-height: 86px;
+      line-height: 1.5;
+    }
+
+    .color-picker-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .color-chip {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .color-chip.selected {
+      transform: scale(1.16);
+      border-color: #fff;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.7);
+    }
+
+    .finale-card {
+      text-align: center;
+      border-color: rgba(255, 215, 130, 0.55);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6), 0 0 60px rgba(255, 200, 110, 0.28);
+    }
+
+    .finale-icon {
+      font-size: 2.4rem;
+      margin-bottom: 8px;
+      display: inline-block;
+      animation: pulseSoft 2s infinite ease-in-out;
+    }
+
+    .toast {
+      position: fixed;
+      top: 74px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-12px);
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(22, 18, 42, 0.94);
+      border: 1px solid rgba(255, 214, 153, 0.35);
+      color: #fff6e8;
+      font-size: 0.82rem;
+      z-index: 10050;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 0.72; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+
+    /* ==========================================================================
+       8. RESPONSIVE CHO ĐIỆN THOẠI
+       ========================================================================== */
+    @media (max-width: 720px) {
+      .top-hud {
+        padding: 12px 14px;
+      }
+      .brand-subtitle {
+        display: none;
+      }
+      .setting-wrapper {
+        bottom: 16px;
+        right: 16px;
+      }
+      .hint-text {
+        left: 16px;
+        right: 132px;
+        bottom: 20px;
+        transform: none;
+        text-align: left;
+        white-space: normal;
+        font-size: 0.68rem;
+        line-height: 1.35;
+      }
+      #setting-panel {
+        padding: 14px;
+      }
+      .origami-card {
+        padding: 22px 18px 18px;
+      }
+    }
+  </style>
+</head>
+<body data-theme="warm">
+  <!-- Nền hào quang & bầu trời sao -->
+  <div class="ambient-backdrop"></div>
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Thanh tiêu đề & bộ đếm cánh hạc đã mở -->
+  <header class="top-hud">
+    <div class="brand-block">
+      <h1 class="brand-title">Hạc Giấy</h1>
+      <p class="brand-subtitle">Chạm vào hạc để mở lời chúc bình an &amp; kỷ niệm nhỏ</p>
+    </div>
+    <button id="progress-pill" class="progress-pill" type="button" title="Tiến độ mở hạc giấy">
+      <span class="progress-dot"></span>
+      <span id="progress-text">Đã mở 0/9 cánh hạc</span>
+    </button>
+  </header>
+
+  <!-- Sân khấu 3D chứa dải đèn dây treo & vòng xoay quỹ đạo đàn hạc -->
+  <main id="viewport-3d" class="viewport-3d">
+    <div id="scene-3d" class="scene-3d">
+      <!-- 3 lớp dải đèn treo có chiều sâu Z khác nhau -->
+      <div id="garland-back" class="garland-layer back"></div>
+      <div id="garland-mid" class="garland-layer mid"></div>
+      <div id="garland-front" class="garland-layer front"></div>
+
+      <!-- Sân khấu quỹ đạo xoay 3D của đàn hạc -->
+      <div id="cranes-container" class="orbit-stage"></div>
+    </div>
+  </main>
+
+  <!-- Gợi ý tương tác -->
+  <div class="hint-text">Rê chuột vào hạc để chậm lại • Kéo để xoay</div>
+
+  <!-- Nút Setting & Bảng Menu Xổ Ra ở góc phải phía dưới -->
+  <div id="setting-wrapper" class="setting-wrapper">
+    <!-- Bảng menu glassmorphism xổ lên phía trên nút Setting -->
+    <div id="setting-panel" role="dialog" aria-label="Cài đặt không gian hạc giấy">
+      <!-- Nhóm 1: 4 Chủ Đề Ánh Sáng -->
+      <div class="settings-section">
+        <div class="settings-section-title">Chủ Đề Ánh Sáng</div>
+        <div class="settings-grid">
+          <button type="button" class="dock-btn theme-btn active" data-theme-target="warm">
+            <span class="swatch" style="background:#ffca7a;box-shadow:0 0 8px #ffca7a;"></span>
+            Đêm Vàng Ấm
+          </button>
+          <button type="button" class="dock-btn theme-btn" data-theme-target="rose">
+            <span class="swatch" style="background:#ff9eb5;box-shadow:0 0 8px #ff9eb5;"></span>
+            Hoàng Hôn Hồng Tím
+          </button>
+          <button type="button" class="dock-btn theme-btn" data-theme-target="moonlight">
+            <span class="swatch" style="background:#93c5fd;box-shadow:0 0 8px #93c5fd;"></span>
+            Ánh Trăng Xanh
+          </button>
+          <button type="button" class="dock-btn theme-btn" data-theme-target="aurora">
+            <span class="swatch" style="background:linear-gradient(135deg,#5eead4,#c084fc);box-shadow:0 0 8px #5eead4;"></span>
+            Bắc Cực Quang
+          </button>
+        </div>
+      </div>
+
+      <!-- Nhóm 2: Chuyển Động & Hiệu Ứng -->
+      <div class="settings-section">
+        <div class="settings-section-title">Chuyển Động &amp; Hiệu Ứng</div>
+        <div class="settings-grid-3">
+          <button type="button" id="btn-pause" class="dock-btn">⏸ Tạm Dừng</button>
+          <button type="button" id="btn-speed" class="dock-btn">🕊 Tốc Độ: Chậm</button>
+          <button type="button" id="btn-wind" class="dock-btn full-width">🍃 Thổi Gió</button>
+        </div>
+      </div>
+
+      <!-- Nhóm 3: Âm Thanh & Nhạc Nền -->
+      <div class="settings-section">
+        <div class="settings-section-title">Âm Thanh &amp; Nhạc Nền</div>
+        <button type="button" id="btn-music" class="dock-btn" style="width:100%;justify-content:center;">🔇 Hộp Nhạc</button>
+        <div class="romantic-music-row">
+          <button type="button" id="btn-romantic" class="dock-btn romantic-btn">💖 Nhạc Tình Cảm</button>
+          <button type="button" id="btn-romantic-next" class="dock-btn romantic-next-btn" title="Chuyển bài nhạc tình cảm tiếp theo">⏭ Đổi Bài</button>
+        </div>
+        <div id="romantic-playlist" class="romantic-playlist" aria-label="Danh sách giai điệu tình cảm"></div>
+      </div>
+
+      <!-- Nhóm 4: Treo Thêm Hạc Giấy Mới -->
+      <div class="settings-section">
+        <button type="button" id="btn-open-add" class="dock-btn primary-action">
+          + Treo Thêm Hạc Giấy Mới
+        </button>
+      </div>
+    </div>
+
+    <!-- Nút kích hoạt Setting -->
+    <button type="button" id="setting-btn" aria-expanded="false" aria-controls="setting-panel">
+      <svg class="setting-gear" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="3"></circle>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+      </svg>
+      <span>Setting</span>
+    </button>
+  </div>
+
+  <!-- Thông báo Toast nhẹ nhàng -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Modal 1: Bung thẻ thư Origami đọc lời chúc -->
+  <div id="wish-modal" class="modal-overlay" aria-hidden="true">
+    <div class="origami-card">
+      <div class="card-header">
+        <span id="wish-badge" class="card-badge">✨ Lời Chúc Bình An</span>
+        <span id="wish-index" class="card-index">Hạc #1 / 9</span>
+      </div>
+      <h2 id="wish-title" class="card-title">Tiêu đề lời chúc</h2>
+      <p id="wish-message" class="card-message">Nội dung lời chúc...</p>
+      <div class="card-actions">
+        <div class="nav-group">
+          <button type="button" id="btn-prev-wish" class="btn-soft">← Hạc Trước</button>
+          <button type="button" id="btn-next-wish" class="btn-soft">Hạc Sau →</button>
+        </div>
+        <button type="button" id="btn-close-wish" class="btn-gold">Gấp Lại</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Treo thêm hạc giấy mới -->
+  <div id="add-modal" class="modal-overlay" aria-hidden="true">
+    <div class="origami-card">
+      <div class="card-header">
+        <span class="card-badge">🕊 Gấp Thêm Hạc Giấy</span>
+        <span class="card-index">Lưu tự động</span>
+      </div>
+      <h2 class="card-title">Gửi Một Lời Nhắn Lên Vòng Xoay</h2>
+      <form id="add-crane-form">
+        <div class="form-group">
+          <label class="form-label" for="input-category">Loại thông điệp</label>
+          <select id="input-category" class="form-select">
+            <option value="Lời Chúc Bình An">✨ Lời Chúc Bình An</option>
+            <option value="Kỷ Niệm Nhỏ">🌙 Kỷ Niệm Nhỏ</option>
+            <option value="Món Quà Tinh Thần">🎁 Món Quà Tinh Thần</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="input-title">Tên cánh hạc / Tiêu đề ngắn</label>
+          <input id="input-title" class="form-input" type="text" maxlength="46" placeholder="Ví dụ: Đêm mưa nghe nhạc cùng nhau..." required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="input-message">Lời nhắn ẩn trong nếp gấp</label>
+          <textarea id="input-message" class="form-textarea" maxlength="420" placeholder="Viết điều dịu dàng bạn muốn gửi gắm..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Chọn màu giấy Origami</label>
+          <div id="color-picker-row" class="color-picker-row"></div>
+        </div>
+        <div class="card-actions">
+          <button type="button" id="btn-cancel-add" class="btn-soft">Hủy</button>
+          <button type="submit" class="btn-gold">Thả Lên Vòng Xoay ✨</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 3: Thông điệp đặc biệt khi mở hết tất cả cánh hạc -->
+  <div id="finale-modal" class="modal-overlay" aria-hidden="true">
+    <div class="origami-card finale-card">
+      <div class="finale-icon">🕊✨</div>
+      <h2 class="card-title">Bầu Trời Ngàn Hạc Đã Thắp Sáng</h2>
+      <p class="card-message">
+        Cảm ơn bạn đã kiên nhẫn mở từng nếp gấp nhỏ trên vòng xoay ánh sáng này.
+        Người ta nói gấp đủ một ngàn cánh hạc thì điều ước sẽ thành hiện thực — nhưng chỉ cần có một người luôn trân trọng những điều giản dị cùng bạn, thì mỗi ngày trôi qua đã là một điều kỳ diệu rồi.
+        Chúc bạn luôn an yên, ấm áp và rạng rỡ như ánh đèn đêm nay.
+      </p>
+      <div class="card-actions" style="justify-content: center;">
+        <button type="button" id="btn-close-finale" class="btn-gold">Giữ Mãi Khoảnh Khắc Này</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ========================================================================
+         1. DỮ LIỆU MẶC ĐỊNH & LƯU TRỮ LOCALSTORAGE
+         ======================================================================== */
+      const STORAGE_KEYS = {
+        CUSTOM_CRANES: 'origami_cranes_custom_v4',
+        OPENED_IDS: 'origami_cranes_opened_v4',
+        THEME: 'origami_cranes_theme_v4'
+      };
+
+      /* 5 màu giấy Origami cho hạc mới thêm */
+      const PAPER_PRESETS = [
+        { id: 'cream',    label: 'Vàng Kem',      primary: '#fff0cf', secondary: '#ffca7a', deep: '#d6823e', glow: 'rgba(255, 204, 122, 0.85)', swatch: '#ffd68a' },
+        { id: 'rose',     label: 'Hồng Phấn',     primary: '#ffe4ef', secondary: '#ff96b8', deep: '#cf527f', glow: 'rgba(255, 148, 184, 0.85)', swatch: '#ff9eb5' },
+        { id: 'jade',     label: 'Xanh Ngọc',     primary: '#dcfff7', secondary: '#5eead4', deep: '#1f8a7d', glow: 'rgba(94, 234, 212, 0.85)',  swatch: '#5eead4' },
+        { id: 'lavender', label: 'Tím Oải Hương', primary: '#f3e8ff', secondary: '#c084fc', deep: '#7e3af2', glow: 'rgba(192, 132, 252, 0.85)', swatch: '#c084fc' },
+        { id: 'pearl',    label: 'Trắng Ngọc',    primary: '#ffffff', secondary: '#dbeafe', deep: '#94a3b8', glow: 'rgba(226, 232, 240, 0.88)', swatch: '#f8fafc' }
+      ];
+
+      /* 9 cánh hạc mặc định */
+      const DEFAULT_CRANES = [
+        {
+          id: 'c1',
+          category: 'Lời Chúc Bình An',
+          title: 'Một Ngày Thật Dịu Dàng',
+          message: 'Mong rằng dù hôm nay bên ngoài có bận rộn đến đâu, trong lòng bạn vẫn luôn có một góc nhỏ thật êm ả để thở chậm lại, mỉm cười và thấy mọi thứ đều vừa vặn.',
+          paper: 'theme'
+        },
+        {
+          id: 'c2',
+          category: 'Kỷ Niệm Nhỏ',
+          title: 'Buổi Chiều Nắng Nghiêng',
+          message: 'Vẫn nhớ ánh nắng vàng nhẹ hắt qua ô cửa kính hôm ấy, hai ly nước mát trên bàn và những câu chuyện chẳng có mở đầu hay kết thúc — chỉ thấy thời gian trôi thật khẽ.',
+          paper: 'theme'
+        },
+        {
+          id: 'c3',
+          category: 'Món Quà Tinh Thần',
+          title: 'Phiếu Đổi Một Cái Ôm Ấm',
+          message: 'Cánh hạc này có giá trị vĩnh viễn: bất cứ khi nào bạn thấy mệt mỏi hay chênh vênh, hãy nhắn một câu thật ngắn — luôn có một cái ôm thật chặt và một bờ vai sẵn sàng dành cho bạn.',
+          paper: 'theme'
+        },
+        {
+          id: 'c4',
+          category: 'Lời Chúc Bình An',
+          title: 'Giấc Ngủ Không Mộng Mị',
+          message: 'Đêm nay đừng mang những lo toan vào giấc ngủ nhé. Hãy để đàn hạc nhỏ này giữ hộ mọi suy nghĩ rối bời, để sáng mai thức dậy bạn tràn đầy năng lượng trong trẻo nhất.',
+          paper: 'theme'
+        },
+        {
+          id: 'c5',
+          category: 'Kỷ Niệm Nhỏ',
+          title: 'Tiếng Cười Giữa Cơn Mưa',
+          message: 'Có những khoảnh khắc tưởng chừng vụn vặt — như lúc trú mưa vội dưới mái hiên mà vẫn cười rộ lên vì mấy chuyện ngô nghê — lại trở thành ánh đèn ấm nhất khi nhớ về.',
+          paper: 'theme'
+        },
+        {
+          id: 'c6',
+          category: 'Món Quà Tinh Thần',
+          title: 'Bản Nhạc Riêng Cho Bạn',
+          message: 'Hãy thử mở mục Setting ở góc phải dưới và bật một bản Nhạc Tình Cảm, nhắm mắt 10 giây dưới dải đèn ấm áp này. Mọi áp lực rồi sẽ nhẹ bẫng như cánh giấy.',
+          paper: 'theme'
+        },
+        {
+          id: 'c7',
+          category: 'Lời Chúc Bình An',
+          title: 'Vững Vàng Theo Cách Của Bạn',
+          message: 'Bạn không cần phải chạy đua với nhịp độ của bất kỳ ai. Cứ bước từng bước thật chắc theo nhịp tim của riêng mình — phiên bản hiện tại của bạn đã rất đáng tự hào rồi.',
+          paper: 'theme'
+        },
+        {
+          id: 'c8',
+          category: 'Kỷ Niệm Nhỏ',
+          title: 'Nếp Gấp Của Sự Kiên Nhẫn',
+          message: 'Mỗi con hạc giấy đều bắt đầu từ một tờ vuông phẳng phiu, qua nhiều lần gấp mới thành hình đôi cánh. Cũng giống như chúng ta, từng trải nghiệm nhỏ đều đang giúp ta bay cao hơn.',
+          paper: 'theme'
+        },
+        {
+          id: 'c9',
+          category: 'Món Quà Tinh Thần',
+          title: 'Ngọn Đèn Nhỏ Luôn Sáng',
+          message: 'Dù đường về có lúc tối trời hay ngược gió, hãy luôn nhớ rằng ở đâu đó vẫn có một ngọn đèn nhỏ ấm áp luôn chờ bạn quay về và lắng nghe mọi câu chuyện của bạn.',
+          paper: 'theme'
+        }
+      ];
+
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function saveJSON(key, value) {
+        try {
+          localStorage.setItem(key, JSON.stringify(value));
+        } catch (err) {
+          /* Bỏ qua nếu trình duyệt chặn localStorage */
+        }
+      }
+
+      let customCranes = loadJSON(STORAGE_KEYS.CUSTOM_CRANES, []);
+      if (!Array.isArray(customCranes)) customCranes = [];
+
+      let cranesData = [...DEFAULT_CRANES, ...customCranes];
+      let openedIds = new Set(loadJSON(STORAGE_KEYS.OPENED_IDS, []));
+      let finaleShown = false;
+      let currentModalIndex = 0;
+      let selectedPaperId = PAPER_PRESETS[0].id;
+
+      /* ========================================================================
+         2. HỆ THỐNG ÂM THANH HỘP NHẠC & 4 BÀI NHẠC TÌNH CẢM (WEB AUDIO API)
+         ======================================================================== */
+      const SoundEngine = (() => {
+        let ctx = null;
+        let activeMode = 'none'; /* 'none' | 'musicbox' | 'romantic' */
+        let melodyTimer = null;
+        let step = 0;
+        let romanticTrackIdx = 0;
+
+        const musicBoxNotes = [
+          523.25, 659.25, 783.99, 659.25,
+          587.33, 659.25, 880.00, 783.99,
+          523.25, 659.25, 1046.5, 880.00,
+          783.99, 659.25, 587.33, 523.25
+        ];
+
+        const ROMANTIC_TRACKS = [
+          {
+            id: 'moon-heart',
+            name: 'Ánh Trăng Đêm Nay',
+            stepMs: 620,
+            notes: [
+              { m: 392.00, c: [130.81, 196.00, 261.63] },
+              { m: 523.25, c: [329.63] },
+              { m: 659.25, c: [261.63, 392.00] },
+              { m: 783.99, c: [329.63] },
+              { m: 659.25, c: [110.00, 220.00, 261.63] },
+              { m: 440.00, c: [329.63] },
+              { m: 523.25, c: [220.00, 329.63] },
+              { m: 659.25, c: [261.63] },
+              { m: 587.33, c: [174.61, 220.00, 261.63] },
+              { m: 523.25, c: [349.23] },
+              { m: 440.00, c: [220.00, 349.23] },
+              { m: 523.25, c: [261.63] },
+              { m: 587.33, c: [196.00, 246.94, 293.66] },
+              { m: 493.88, c: [293.66] },
+              { m: 392.00, c: [246.94, 293.66] },
+              { m: 440.00, c: [196.00] },
+              { m: 659.25, c: [130.81, 196.00, 261.63] },
+              { m: 783.99, c: [329.63] },
+              { m: 880.00, c: [220.00, 261.63] },
+              { m: 783.99, c: [329.63] },
+              { m: 659.25, c: [174.61, 220.00, 261.63] },
+              { m: 587.33, c: [349.23] },
+              { m: 523.25, c: [196.00, 246.94, 293.66] },
+              { m: 523.25, c: [130.81, 261.63, 329.63] }
+            ]
+          },
+          {
+            id: 'winter-love',
+            name: 'Bản Tình Ca Mùa Đông',
+            stepMs: 560,
+            notes: [
+              { m: 659.25, c: [110.00, 220.00, 261.63] },
+              { m: 880.00, c: [329.63] },
+              { m: 783.99, c: [220.00, 329.63] },
+              { m: 659.25, c: [261.63] },
+              { m: 587.33, c: [174.61, 220.00, 261.63] },
+              { m: 523.25, c: [349.23] },
+              { m: 587.33, c: [130.81, 196.00, 261.63] },
+              { m: 659.25, c: [329.63] },
+              { m: 523.25, c: [196.00, 246.94, 293.66] },
+              { m: 493.88, c: [293.66] },
+              { m: 440.00, c: [110.00, 220.00, 261.63] },
+              { m: 523.25, c: [329.63] },
+              { m: 659.25, c: [174.61, 220.00, 261.63] },
+              { m: 698.46, c: [349.23] },
+              { m: 659.25, c: [146.83, 220.00, 293.66] },
+              { m: 587.33, c: [261.63] },
+              { m: 659.25, c: [164.81, 246.94, 329.63] },
+              { m: 587.33, c: [293.66] },
+              { m: 523.25, c: [196.00, 246.94] },
+              { m: 493.88, c: [293.66] },
+              { m: 440.00, c: [110.00, 220.00, 329.63] },
+              { m: null,   c: [261.63] }
+            ]
+          },
+          {
+            id: 'lantern-waltz',
+            name: 'Vũ Điệu Ánh Đèn',
+            stepMs: 540,
+            notes: [
+              { m: 440.00, c: [174.61] },
+              { m: 523.25, c: [261.63, 349.23] },
+              { m: 698.46, c: [261.63, 349.23] },
+              { m: 659.25, c: [146.83] },
+              { m: 587.33, c: [220.00, 293.66] },
+              { m: 440.00, c: [220.00, 293.66] },
+              { m: 587.33, c: [233.08] },
+              { m: 698.46, c: [293.66, 349.23] },
+              { m: 783.99, c: [293.66, 349.23] },
+              { m: 659.25, c: [130.81] },
+              { m: 587.33, c: [261.63, 329.63] },
+              { m: 523.25, c: [261.63, 329.63] },
+              { m: 440.00, c: [174.61] },
+              { m: 523.25, c: [261.63, 349.23] },
+              { m: 880.00, c: [261.63, 349.23] },
+              { m: 783.99, c: [146.83] },
+              { m: 698.46, c: [220.00, 293.66] },
+              { m: 587.33, c: [220.00, 293.66] },
+              { m: 523.25, c: [233.08] },
+              { m: 587.33, c: [293.66, 349.23] },
+              { m: 392.00, c: [130.81, 261.63, 329.63] },
+              { m: 440.00, c: [174.61, 261.63, 349.23] },
+              { m: 349.23, c: [261.63, 349.23] },
+              { m: null,   c: [220.00] }
+            ]
+          },
+          {
+            id: 'peaceful-canon',
+            name: 'Khúc Hát Bình Yên',
+            stepMs: 600,
+            notes: [
+              { m: 659.25, c: [130.81, 196.00, 261.63] },
+              { m: 783.99, c: [329.63] },
+              { m: 587.33, c: [196.00, 246.94, 293.66] },
+              { m: 783.99, c: [293.66] },
+              { m: 523.25, c: [110.00, 220.00, 261.63] },
+              { m: 659.25, c: [329.63] },
+              { m: 493.88, c: [164.81, 246.94, 329.63] },
+              { m: 659.25, c: [293.66] },
+              { m: 440.00, c: [174.61, 220.00, 261.63] },
+              { m: 523.25, c: [349.23] },
+              { m: 392.00, c: [130.81, 196.00, 261.63] },
+              { m: 523.25, c: [329.63] },
+              { m: 440.00, c: [174.61, 220.00, 261.63] },
+              { m: 587.33, c: [349.23] },
+              { m: 493.88, c: [196.00, 246.94, 293.66] },
+              { m: 587.33, c: [293.66] },
+              { m: 523.25, c: [130.81, 261.63, 329.63] },
+              { m: 659.25, c: [392.00] }
+            ]
+          }
+        ];
+
+        function ensureContext() {
+          try {
+            if (!ctx) {
+              const AudioCtx = window.AudioContext || window.webkitAudioContext;
+              if (!AudioCtx) return null;
+              ctx = new AudioCtx();
+            }
+            if (ctx.state === 'suspended') {
+              ctx.resume();
+            }
+            return ctx;
+          } catch (err) {
+            return null;
+          }
+        }
+
+        function playTone(freq, duration = 1.6, volume = 0.06, delay = 0) {
+          const audio = ensureContext();
+          if (!audio) return;
+          try {
+            const now = audio.currentTime + delay;
+            const osc = audio.createOscillator();
+            const overtone = audio.createOscillator();
+            const gain = audio.createGain();
+            const overGain = audio.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+
+            overtone.type = 'triangle';
+            overtone.frequency.setValueAtTime(freq * 2, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(volume, now + 0.025);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+            overGain.gain.setValueAtTime(0.0001, now);
+            overGain.gain.linearRampToValueAtTime(volume * 0.16, now + 0.02);
+            overGain.gain.exponentialRampToValueAtTime(0.0001, now + duration * 0.55);
+
+            osc.connect(gain);
+            overtone.connect(overGain);
+            overGain.connect(gain);
+            gain.connect(audio.destination);
+
+            osc.start(now);
+            overtone.start(now);
+            osc.stop(now + duration + 0.05);
+            overtone.stop(now + duration + 0.05);
+          } catch (err) {
+            /* Bỏ qua lỗi audio */
+          }
+        }
+
+        function playPianoNote(freq, duration = 2.2, volume = 0.06, delay = 0) {
+          const audio = ensureContext();
+          if (!audio) return;
+          try {
+            const now = audio.currentTime + delay;
+            const osc1 = audio.createOscillator();
+            const osc2 = audio.createOscillator();
+            const filter = audio.createBiquadFilter();
+            const gain = audio.createGain();
+            const harmonicGain = audio.createGain();
+
+            osc1.type = 'triangle';
+            osc1.frequency.setValueAtTime(freq, now);
+
+            osc2.type = 'sine';
+            osc2.frequency.setValueAtTime(freq * 2, now);
+
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(Math.min(2600, freq * 3.8), now);
+            filter.frequency.exponentialRampToValueAtTime(Math.max(420, freq * 1.4), now + duration);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(volume, now + 0.045);
+            gain.gain.exponentialRampToValueAtTime(volume * 0.45, now + duration * 0.35);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+            harmonicGain.gain.setValueAtTime(0.18, now);
+
+            osc1.connect(filter);
+            osc2.connect(harmonicGain);
+            harmonicGain.connect(filter);
+            filter.connect(gain);
+            gain.connect(audio.destination);
+
+            osc1.start(now);
+            osc2.start(now);
+            osc1.stop(now + duration + 0.08);
+            osc2.stop(now + duration + 0.08);
+          } catch (err) {
+            /* Bỏ qua lỗi audio */
+          }
+        }
+
+        function stopMusicLoop() {
+          if (melodyTimer) {
+            clearInterval(melodyTimer);
+            melodyTimer = null;
+          }
+          activeMode = 'none';
+        }
+
+        function playRomanticStep(track) {
+          const entry = track.notes[step % track.notes.length];
+          if (entry.c && entry.c.length) {
+            entry.c.forEach((chordFreq, cIdx) => {
+              playPianoNote(chordFreq, 2.5, 0.028, cIdx * 0.035);
+            });
+          }
+          if (entry.m) {
+            playPianoNote(entry.m, 2.3, 0.062, 0.01);
+            playPianoNote(entry.m, 1.8, 0.016, 0.24);
+          }
+          step++;
+        }
+
+        function startRomanticTrack(idx) {
+          stopMusicLoop();
+          ensureContext();
+          romanticTrackIdx = (idx + ROMANTIC_TRACKS.length) % ROMANTIC_TRACKS.length;
+          const track = ROMANTIC_TRACKS[romanticTrackIdx];
+          activeMode = 'romantic';
+          step = 0;
+          playRomanticStep(track);
+          melodyTimer = setInterval(() => {
+            if (activeMode !== 'romantic') return;
+            playRomanticStep(track);
+          }, track.stepMs);
+          return track;
+        }
+
+        function playCraneChime(index) {
+          const scale = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5];
+          const base = scale[index % scale.length];
+          playTone(base, 1.8, 0.08, 0);
+          playTone(base * 1.5, 1.4, 0.04, 0.08);
+        }
+
+        function playWindChime() {
+          [659.25, 783.99, 1046.5, 1174.66].forEach((f, idx) => {
+            playTone(f, 1.5, 0.045, idx * 0.09);
+          });
+        }
+
+        function playFinaleChord() {
+          [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, idx) => {
+            playTone(f, 2.8, 0.07, idx * 0.12);
+          });
+        }
+
+        function toggleMusic() {
+          if (activeMode === 'musicbox') {
+            stopMusicLoop();
+            return false;
+          }
+          stopMusicLoop();
+          ensureContext();
+          activeMode = 'musicbox';
+          step = 0;
+          playTone(musicBoxNotes[step % musicBoxNotes.length], 2.0, 0.055, 0);
+          step++;
+          melodyTimer = setInterval(() => {
+            if (activeMode !== 'musicbox') return;
+            const note = musicBoxNotes[step % musicBoxNotes.length];
+            playTone(note, 2.1, 0.052, 0);
+            if (step % 4 === 0) {
+              playTone(note * 0.5, 2.6, 0.032, 0.02);
+            }
+            step++;
+          }, 820);
+          return true;
+        }
+
+        function toggleRomantic() {
+          if (activeMode === 'romantic') {
+            stopMusicLoop();
+            return null;
+          }
+          return startRomanticTrack(romanticTrackIdx);
+        }
+
+        function nextRomanticTrack() {
+          return startRomanticTrack(romanticTrackIdx + 1);
+        }
+
+        return {
+          playCraneChime,
+          playWindChime,
+          playFinaleChord,
+          toggleMusic,
+          toggleRomantic,
+          selectRomanticTrack: startRomanticTrack,
+          nextRomanticTrack,
+          getRomanticTracks: () => ROMANTIC_TRACKS,
+          getActiveMode: () => activeMode,
+          getCurrentRomanticIndex: () => romanticTrackIdx
+        };
+      })();
+
+      /* ========================================================================
+         3. BẦU TRỜI SAO & HẠT ĐOM ĐÓM PHÁT SÁNG TRÊN CANVAS (#bg-canvas)
+         ======================================================================== */
+      const bgCanvas = document.getElementById('bg-canvas');
+      const bgCtx = bgCanvas.getContext('2d');
+      let skyW = window.innerWidth;
+      let skyH = window.innerHeight;
+      const stars = [];
+      const sparkles = [];
+      let shootingStar = null;
+
+      function resizeSkyCanvas() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        skyW = window.innerWidth;
+        skyH = window.innerHeight;
+        bgCanvas.width = skyW * dpr;
+        bgCanvas.height = skyH * dpr;
+        bgCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        stars.length = 0;
+        const count = Math.min(130, Math.floor((skyW * skyH) / 11000));
+        for (let i = 0; i < count; i++) {
+          stars.push({
+            x: Math.random() * skyW,
+            y: Math.random() * skyH,
+            r: Math.random() * 1.8 + 0.4,
+            baseAlpha: Math.random() * 0.55 + 0.2,
+            phase: Math.random() * Math.PI * 2,
+            speed: Math.random() * 0.022 + 0.008,
+            driftX: (Math.random() - 0.5) * 0.12,
+            driftY: -Math.random() * 0.14 - 0.03,
+            bokeh: Math.random() < 0.2
+          });
+        }
+      }
+
+      function spawnSparkleBurst(x, y, count = 24) {
+        const palette = ['#ffe4a8', '#ffba7a', '#ff9eb5', '#93c5fd', '#5eead4', '#ffffff'];
+        for (let i = 0; i < count; i++) {
+          const angle = Math.random() * Math.PI * 2;
+          const speed = Math.random() * 3.4 + 0.8;
+          sparkles.push({
+            x,
+            y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 0.9,
+            r: Math.random() * 2.6 + 1.1,
+            alpha: 1,
+            decay: Math.random() * 0.018 + 0.012,
+            color: palette[Math.floor(Math.random() * palette.length)]
+          });
+        }
+      }
+
+      function renderSky(windImpulse) {
+        bgCtx.clearRect(0, 0, skyW, skyH);
+
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.phase += s.speed;
+          s.x += s.driftX + windImpulse * 0.16;
+          s.y += s.driftY;
+
+          if (s.y < -12) s.y = skyH + 12;
+          if (s.x < -12) s.x = skyW + 12;
+          if (s.x > skyW + 12) s.x = -12;
+
+          const alpha = s.baseAlpha + Math.sin(s.phase) * 0.25;
+          bgCtx.beginPath();
+          if (s.bokeh) {
+            const rad = s.r * 3.2;
+            const grad = bgCtx.createRadialGradient(s.x, s.y, 0, s.x, s.y, rad);
+            grad.addColorStop(0, `rgba(255, 232, 190, ${Math.max(0.05, alpha * 0.65)})`);
+            grad.addColorStop(1, 'rgba(255, 232, 190, 0)');
+            bgCtx.fillStyle = grad;
+            bgCtx.arc(s.x, s.y, rad, 0, Math.PI * 2);
+          } else {
+            bgCtx.fillStyle = `rgba(255, 248, 235, ${Math.max(0.08, alpha)})`;
+            bgCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          }
+          bgCtx.fill();
+        }
+
+        if (!shootingStar && Math.random() < 0.0028) {
+          shootingStar = {
+            x: Math.random() * skyW * 0.75 + skyW * 0.15,
+            y: Math.random() * skyH * 0.3,
+            vx: -6.5 - Math.random() * 3,
+            vy: 2.8 + Math.random() * 1.8,
+            life: 1
+          };
+        }
+        if (shootingStar) {
+          const st = shootingStar;
+          bgCtx.save();
+          const grad = bgCtx.createLinearGradient(st.x, st.y, st.x - st.vx * 11, st.y - st.vy * 11);
+          grad.addColorStop(0, `rgba(255, 246, 224, ${st.life * 0.9})`);
+          grad.addColorStop(1, 'rgba(255, 246, 224, 0)');
+          bgCtx.strokeStyle = grad;
+          bgCtx.lineWidth = 1.6;
+          bgCtx.beginPath();
+          bgCtx.moveTo(st.x, st.y);
+          bgCtx.lineTo(st.x - st.vx * 11, st.y - st.vy * 11);
+          bgCtx.stroke();
+          bgCtx.restore();
+
+          st.x += st.vx;
+          st.y += st.vy;
+          st.life -= 0.022;
+          if (st.life <= 0) shootingStar = null;
+        }
+
+        for (let i = sparkles.length - 1; i >= 0; i--) {
+          const p = sparkles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.032;
+          p.alpha -= p.decay;
+          if (p.alpha <= 0) {
+            sparkles.splice(i, 1);
+            continue;
+          }
+          bgCtx.save();
+          bgCtx.globalAlpha = p.alpha;
+          bgCtx.fillStyle = p.color;
+          bgCtx.shadowBlur = 10;
+          bgCtx.shadowColor = p.color;
+          bgCtx.beginPath();
+          bgCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          bgCtx.fill();
+          bgCtx.restore();
+        }
+      }
+
+      /* ========================================================================
+         4. DỰNG 3 DẢI ĐÈN DÂY TREO (BACK / MID / FRONT)
+         ======================================================================== */
+      function buildGarland(containerId, sagY, bulbCount) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        container.innerHTML = '';
+
+        const svgNS = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(svgNS, 'svg');
+        svg.setAttribute('class', 'garland-svg');
+        svg.setAttribute('viewBox', '0 0 1000 190');
+        svg.setAttribute('preserveAspectRatio', 'none');
+
+        const path = document.createElementNS(svgNS, 'path');
+        path.setAttribute('class', 'garland-wire');
+        path.setAttribute('d', `M 0,18 Q 500,${sagY} 1000,18`);
+        svg.appendChild(path);
+        container.appendChild(svg);
+
+        for (let i = 1; i <= bulbCount; i++) {
+          const t = i / (bulbCount + 1);
+          const xPct = t * 100;
+          const yPx = (1 - t) * (1 - t) * 18 + 2 * (1 - t) * t * sagY + t * t * 18;
+
+          const bulb = document.createElement('span');
+          bulb.className = `fairy-bulb c${(i % 4) + 1}`;
+          bulb.style.left = `${xPct}%`;
+          bulb.style.top = `${yPx}px`;
+          bulb.style.setProperty('--dur', `${(2.4 + (i % 5) * 0.55).toFixed(2)}s`);
+          bulb.style.setProperty('--delay', `${((i * 0.37) % 2.4).toFixed(2)}s`);
+          container.appendChild(bulb);
+        }
+      }
+
+      function initGarlands() {
+        buildGarland('garland-back', 120, 14);
+        buildGarland('garland-mid', 155, 16);
+        buildGarland('garland-front', 96, 12);
+      }
+
+      /* ========================================================================
+         5. DỰNG HẠC GIẤY ORIGAMI 3D & VÒNG XOAY QUỸ ĐẠO 2 TẦNG
+         ======================================================================== */
+      const cranesContainer = document.getElementById('cranes-container');
+      let craneNodes = [];
+
+      function getPaperColors(paperId) {
+        const preset = PAPER_PRESETS.find(p => p.id === paperId);
+        if (!preset) {
+          return {
+            primary: 'var(--crane-primary)',
+            secondary: 'var(--crane-secondary)',
+            deep: 'var(--crane-deep)',
+            glow: 'var(--crane-glow)'
+          };
+        }
+        return preset;
+      }
+
+      function createOrigamiSVG(paperId) {
+        const col = getPaperColors(paperId);
+        return `
+          <div class="crane-part wing-left">
+            <svg viewBox="0 0 120 100" aria-hidden="true">
+              <polygon points="48,54 14,14 68,42" fill="${col.deep}" opacity="0.92" />
+              <polygon points="48,54 34,24 68,42" fill="${col.secondary}" opacity="0.65" />
+            </svg>
+          </div>
+          <div class="crane-part">
+            <svg viewBox="0 0 120 100" aria-hidden="true">
+              <polygon points="44,54 10,30 34,58" fill="${col.deep}" />
+              <polygon points="44,54 10,30 48,48" fill="${col.secondary}" />
+              <polygon points="34,58 58,44 76,56 54,68" fill="${col.secondary}" />
+              <polygon points="42,52 58,44 74,56 52,58" fill="${col.primary}" />
+              <polygon points="66,54 96,24 80,58" fill="${col.secondary}" />
+              <polygon points="72,54 96,24 91,34 80,58" fill="${col.primary}" />
+              <polygon points="96,24 111,31 92,33" fill="${col.deep}" />
+            </svg>
+          </div>
+          <div class="crane-part wing-right">
+            <svg viewBox="0 0 120 100" aria-hidden="true">
+              <polygon points="46,56 26,8 72,44" fill="${col.primary}" />
+              <polygon points="46,56 50,24 72,44" fill="${col.secondary}" opacity="0.58" />
+            </svg>
+          </div>
+        `;
+      }
+
+      function escapeHTML(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderCranes() {
+        cranesContainer.innerHTML = '';
+        craneNodes = [];
+
+        const total = cranesData.length;
+        const innerCount = Math.max(3, Math.floor(total * 0.42));
+        const outerCount = total - innerCount;
+
+        cranesData.forEach((crane, idx) => {
+          const isInner = idx < innerCount;
+          const ringIndex = isInner ? idx : idx - innerCount;
+          const ringTotal = isInner ? innerCount : outerCount;
+
+          const baseAngle = (ringIndex / ringTotal) * Math.PI * 2 + (isInner ? 0.42 : 0);
+          const stringHeight = isInner
+            ? 145 + (ringIndex % 3) * 44
+            : 185 + (ringIndex % 4) * 48;
+
+          const anchor = document.createElement('div');
+          anchor.className = 'crane-anchor' + (openedIds.has(crane.id) ? ' is-opened' : '');
+          anchor.dataset.index = String(idx);
+
+          const paper = getPaperColors(crane.paper);
+          if (crane.paper && crane.paper !== 'theme') {
+            anchor.style.setProperty('--item-glow', paper.glow);
+          }
+
+          const bead1Top = Math.round(stringHeight * 0.35);
+          const bead2Top = Math.round(stringHeight * 0.72);
+
+          anchor.innerHTML = `
+            <div class="crane-string" style="height:${stringHeight}px">
+              <span class="string-bead" style="top:${bead1Top}px; animation-delay:${(idx * 0.4).toFixed(1)}s"></span>
+              <span class="string-bead" style="top:${bead2Top}px; animation-delay:${(idx * 0.7 + 0.5).toFixed(1)}s"></span>
+            </div>
+            <div class="crane-hit-area">
+              <div class="crane-aura"></div>
+              <div class="origami-crane" style="--flap-dur:${(3.1 + (idx % 4) * 0.45).toFixed(2)}s">
+                ${createOrigamiSVG(crane.paper)}
+              </div>
+              <div class="crane-label">${escapeHTML(crane.title)}</div>
+            </div>
+          `;
+
+          const craneVisual = anchor.querySelector('.origami-crane');
+
+          anchor.addEventListener('pointerenter', () => {
+            orbitState.hoveredCount++;
+          });
+          anchor.addEventListener('pointerleave', () => {
+            orbitState.hoveredCount = Math.max(0, orbitState.hoveredCount - 1);
+          });
+
+          anchor.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (dragState.hasDragged) return;
+            const rect = anchor.getBoundingClientRect();
+            spawnSparkleBurst(rect.left + rect.width / 2, rect.top + rect.height - 46, 26);
+            openWishModal(idx);
+          });
+
+          cranesContainer.appendChild(anchor);
+          craneNodes.push({
+            el: anchor,
+            craneEl: craneVisual,
+            data: crane,
+            idx,
+            isInner,
+            baseAngle,
+            bobPhase: idx * 1.15,
+            bobAmp: 6 + (idx % 3) * 3,
+            swayPhase: idx * 0.8
+          });
+        });
+
+        updateProgressUI();
+      }
+
+      /* ========================================================================
+         6. VÒNG LẶP 3D LIÊN TỤC & KÉO/VUỐT CHỈ GẮN TRÊN #viewport-3d
+         ======================================================================== */
+      const viewport3d = document.getElementById('viewport-3d');
+      const scene3d = document.getElementById('scene-3d');
+
+      const orbitState = {
+        angle: 0,
+        baseSpeed: 0.16,
+        speedMode: 'slow',
+        paused: false,
+        hoveredCount: 0,
+        currentSpeedFactor: 1,
+        extraSpinVel: 0,
+        windImpulse: 0
+      };
+
+      const cameraState = {
+        targetRotX: 0,
+        targetRotY: 0,
+        rotX: 0,
+        rotY: 0
+      };
+
+      const dragState = {
+        active: false,
+        startX: 0,
+        startY: 0,
+        lastX: 0,
+        lastY: 0,
+        hasDragged: false
+      };
+
+      /* Chỉ gắn sự kiện kéo/xoay lên #viewport-3d để không chặn nút Setting hay HUD */
+      viewport3d.addEventListener('pointerdown', (e) => {
+        dragState.active = true;
+        dragState.startX = e.clientX;
+        dragState.startY = e.clientY;
+        dragState.lastX = e.clientX;
+        dragState.lastY = e.clientY;
+        dragState.hasDragged = false;
+      });
+
+      viewport3d.addEventListener('pointermove', (e) => {
+        if (!dragState.active && e.pointerType === 'mouse') {
+          const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+          const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+          cameraState.targetRotY = nx * 7.5;
+          cameraState.targetRotX = -ny * 4.5;
+          return;
+        }
+        if (!dragState.active) return;
+
+        const dx = e.clientX - dragState.lastX;
+        const dy = e.clientY - dragState.lastY;
+        if (Math.hypot(e.clientX - dragState.startX, e.clientY - dragState.startY) > 7) {
+          dragState.hasDragged = true;
+        }
+
+        orbitState.extraSpinVel += dx * 0.0024;
+        orbitState.windImpulse = Math.max(-22, Math.min(22, orbitState.windImpulse + dx * 0.25));
+        cameraState.targetRotY = Math.max(-18, Math.min(18, cameraState.targetRotY + dx * 0.08));
+        cameraState.targetRotX = Math.max(-10, Math.min(10, cameraState.targetRotX - dy * 0.06));
+
+        dragState.lastX = e.clientX;
+        dragState.lastY = e.clientY;
+      });
+
+      function endDrag() {
+        dragState.active = false;
+        setTimeout(() => { dragState.hasDragged = false; }, 50);
+      }
+
+      viewport3d.addEventListener('pointerup', endDrag);
+      viewport3d.addEventListener('pointercancel', endDrag);
+      viewport3d.addEventListener('pointerleave', () => {
+        if (dragState.active) endDrag();
+      });
+
+      let lastFrameTime = performance.now();
+
+      function animateLoop(now) {
+        const dt = Math.min((now - lastFrameTime) / 1000, 0.06);
+        lastFrameTime = now;
+        const nowSec = now * 0.001;
+
+        const targetFactor = orbitState.paused ? 0 : (orbitState.hoveredCount > 0 ? 0.22 : 1);
+        orbitState.currentSpeedFactor += (targetFactor - orbitState.currentSpeedFactor) * Math.min(1, dt * 5);
+
+        orbitState.angle += (orbitState.baseSpeed * orbitState.currentSpeedFactor + orbitState.extraSpinVel) * dt;
+        orbitState.extraSpinVel *= Math.pow(0.08, dt);
+        orbitState.windImpulse *= Math.pow(0.28, dt);
+
+        cameraState.rotX += (cameraState.targetRotX - cameraState.rotX) * Math.min(1, dt * 4.5);
+        cameraState.rotY += (cameraState.targetRotY - cameraState.rotY) * Math.min(1, dt * 4.5);
+        scene3d.style.transform = `rotateX(${cameraState.rotX.toFixed(2)}deg) rotateY(${cameraState.rotY.toFixed(2)}deg)`;
+
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const isMobile = vw < 680;
+        const outerRadiusX = isMobile ? vw * 0.39 : Math.min(vw * 0.38, 460);
+        const outerRadiusZ = isMobile ? 160 : 250;
+        const innerRadiusX = outerRadiusX * 0.56;
+        const innerRadiusZ = outerRadiusZ * 0.56;
+        const verticalShift = Math.min(28, vh * 0.035);
+
+        for (let i = 0; i < craneNodes.length; i++) {
+          const item = craneNodes[i];
+          const speedMult = item.isInner ? 0.82 : 1;
+          const theta = item.baseAngle + orbitState.angle * speedMult;
+
+          const rx = item.isInner ? innerRadiusX : outerRadiusX;
+          const rz = item.isInner ? innerRadiusZ : outerRadiusZ;
+
+          const x = Math.sin(theta) * rx;
+          const z = Math.cos(theta) * rz;
+
+          const depthNorm = (z + outerRadiusZ) / (2 * outerRadiusZ);
+          const scale = 0.62 + depthNorm * 0.52;
+          const opacity = 0.42 + depthNorm * 0.58;
+          const zIndex = Math.round(100 + z);
+
+          const bobY = Math.sin(nowSec * 1.45 + item.bobPhase) * item.bobAmp;
+          const yOffset = (item.isInner ? -verticalShift : verticalShift * 0.6) + bobY;
+          const swayDeg = Math.sin(nowSec * 1.1 + item.swayPhase) * 2.4 + orbitState.windImpulse * (0.55 + depthNorm * 0.45);
+
+          const facingY = (theta * 180) / Math.PI;
+          const bankZ = Math.sin(nowSec * 1.2 + item.bobPhase) * 4;
+
+          item.el.style.zIndex = String(zIndex);
+          item.el.style.opacity = opacity.toFixed(3);
+          item.el.style.transform = `translate3d(calc(-50% + ${x.toFixed(1)}px), ${yOffset.toFixed(1)}px, 0) scale(${scale.toFixed(3)}) rotateZ(${swayDeg.toFixed(2)}deg)`;
+          item.craneEl.style.transform = `rotateY(${facingY.toFixed(1)}deg) rotateZ(${bankZ.toFixed(1)}deg)`;
+        }
+
+        renderSky(orbitState.windImpulse);
+        requestAnimationFrame(animateLoop);
+      }
+
+      /* ========================================================================
+         7. QUẢN LÝ NÚT SETTING & BẢNG MENU (HOẠT ĐỘNG ỔN ĐỊNH 100%)
+         ======================================================================== */
+      const settingWrapper = document.getElementById('setting-wrapper');
+      const settingPanel = document.getElementById('setting-panel');
+      const settingBtn = document.getElementById('setting-btn');
+      const themeBtns = document.querySelectorAll('.theme-btn');
+      const btnPause = document.getElementById('btn-pause');
+      const btnSpeed = document.getElementById('btn-speed');
+      const btnWind = document.getElementById('btn-wind');
+      const btnMusic = document.getElementById('btn-music');
+      const btnRomantic = document.getElementById('btn-romantic');
+      const btnRomanticNext = document.getElementById('btn-romantic-next');
+      const romanticPlaylistEl = document.getElementById('romantic-playlist');
+      const btnOpenAdd = document.getElementById('btn-open-add');
+
+      function setSettingsOpen(isOpen) {
+        settingWrapper.classList.toggle('is-open', isOpen);
+        settingBtn.setAttribute('aria-expanded', String(isOpen));
+      }
+
+      /* Nhấn nút Setting để mở/đóng menu */
+      settingBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const willOpen = !settingWrapper.classList.contains('is-open');
+        setSettingsOpen(willOpen);
+      });
+
+      /* Chặn lan truyền khi nhấn bên trong bảng Setting để không tự đóng */
+      settingPanel.addEventListener('click', (e) => {
+        e.stopPropagation();
+      });
+
+      /* Nhấn ra ngoài vùng Setting để đóng menu */
+      document.addEventListener('click', (e) => {
+        if (settingWrapper.classList.contains('is-open') && !settingWrapper.contains(e.target)) {
+          setSettingsOpen(false);
+        }
+      });
+
+      /* Đổi chủ đề ánh sáng & lưu vào localStorage */
+      function applyTheme(themeName, silent = false) {
+        document.body.setAttribute('data-theme', themeName);
+        themeBtns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.themeTarget === themeName);
+        });
+        saveJSON(STORAGE_KEYS.THEME, themeName);
+        if (!silent) {
+          const labels = {
+            warm: 'Đêm Vàng Ấm',
+            rose: 'Hoàng Hôn Hồng Tím',
+            moonlight: 'Ánh Trăng Xanh',
+            aurora: 'Bắc Cực Quang'
+          };
+          showToast(`Đã chuyển ánh sáng: ${labels[themeName] || themeName}`);
+        }
+      }
+
+      themeBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          applyTheme(btn.dataset.themeTarget);
+        });
+      });
+
+      /* Tạm Dừng / Tiếp Tục */
+      btnPause.addEventListener('click', () => {
+        orbitState.paused = !orbitState.paused;
+        btnPause.classList.toggle('active', orbitState.paused);
+        btnPause.textContent = orbitState.paused ? '▶ Tiếp Tục' : '⏸ Tạm Dừng';
+        showToast(orbitState.paused ? 'Đã tạm dừng vòng xoay' : 'Đàn hạc tiếp tục xoay nhẹ nhàng');
+      });
+
+      /* Tốc Độ: Chậm / Vừa */
+      btnSpeed.addEventListener('click', () => {
+        if (orbitState.speedMode === 'slow') {
+          orbitState.speedMode = 'medium';
+          orbitState.baseSpeed = 0.34;
+          btnSpeed.textContent = '🕊 Tốc Độ: Vừa';
+          btnSpeed.classList.add('active');
+          showToast('Tốc độ xoay: Vừa phải');
+        } else {
+          orbitState.speedMode = 'slow';
+          orbitState.baseSpeed = 0.16;
+          btnSpeed.textContent = '🕊 Tốc Độ: Chậm';
+          btnSpeed.classList.remove('active');
+          showToast('Tốc độ xoay: Chậm rãi thư thái');
+        }
+      });
+
+      /* Thổi Gió */
+      btnWind.addEventListener('click', () => {
+        orbitState.windImpulse = 16;
+        orbitState.extraSpinVel += 0.38;
+        SoundEngine.playWindChime();
+        spawnSparkleBurst(window.innerWidth * 0.25, window.innerHeight * 0.42, 20);
+        spawnSparkleBurst(window.innerWidth * 0.75, window.innerHeight * 0.38, 20);
+        showToast('Một làn gió nhẹ vừa thổi qua đàn hạc 🍃');
+      });
+
+      /* Đồng bộ UI Hộp Nhạc & Nhạc Tình Cảm */
+      function syncMusicUI() {
+        const mode = SoundEngine.getActiveMode();
+        const isBox = mode === 'musicbox';
+        const isRomantic = mode === 'romantic';
+        const currentIdx = SoundEngine.getCurrentRomanticIndex();
+        const tracks = SoundEngine.getRomanticTracks();
+
+        btnMusic.classList.toggle('active', isBox);
+        btnMusic.textContent = isBox ? '🎵 Hộp Nhạc: Bật' : '🔇 Hộp Nhạc';
+
+        btnRomantic.classList.toggle('active', isRomantic);
+        btnRomantic.textContent = isRomantic
+          ? `💖 ${tracks[currentIdx].name}`
+          : '💖 Nhạc Tình Cảm';
+
+        romanticPlaylistEl.querySelectorAll('.track-chip').forEach((chip, idx) => {
+          chip.classList.toggle('active', isRomantic && idx === currentIdx);
+        });
+      }
+
+      function initRomanticPlaylist() {
+        romanticPlaylistEl.innerHTML = '';
+        SoundEngine.getRomanticTracks().forEach((track, idx) => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'track-chip';
+          chip.textContent = `♪ ${track.name}`;
+          chip.title = `Phát bài: ${track.name}`;
+          chip.addEventListener('click', () => {
+            const played = SoundEngine.selectRomanticTrack(idx);
+            syncMusicUI();
+            showToast(`Đang phát: ${played.name} 💖`);
+          });
+          romanticPlaylistEl.appendChild(chip);
+        });
+        syncMusicUI();
+      }
+
+      btnMusic.addEventListener('click', () => {
+        const playing = SoundEngine.toggleMusic();
+        syncMusicUI();
+        showToast(playing ? 'Đã bật giai điệu hộp nhạc êm dịu 🎵' : 'Đã tắt hộp nhạc');
+      });
+
+      btnRomantic.addEventListener('click', () => {
+        const track = SoundEngine.toggleRomantic();
+        syncMusicUI();
+        showToast(track ? `Đang phát: ${track.name} 💖` : 'Đã tắt nhạc tình cảm');
+      });
+
+      btnRomanticNext.addEventListener('click', () => {
+        const track = SoundEngine.nextRomanticTrack();
+        syncMusicUI();
+        showToast(`Đã chuyển bài: ${track.name} 💖`);
+      });
+
+      /* ========================================================================
+         8. MODAL ĐỌC THƯ ORIGAMI, TREO THÊM HẠC & FINALE
+         ======================================================================== */
+      const progressPill = document.getElementById('progress-pill');
+      const progressText = document.getElementById('progress-text');
+
+      const wishModal = document.getElementById('wish-modal');
+      const wishBadge = document.getElementById('wish-badge');
+      const wishIndexEl = document.getElementById('wish-index');
+      const wishTitle = document.getElementById('wish-title');
+      const wishMessage = document.getElementById('wish-message');
+      const btnPrevWish = document.getElementById('btn-prev-wish');
+      const btnNextWish = document.getElementById('btn-next-wish');
+      const btnCloseWish = document.getElementById('btn-close-wish');
+
+      const addModal = document.getElementById('add-modal');
+      const addForm = document.getElementById('add-crane-form');
+      const inputCategory = document.getElementById('input-category');
+      const inputTitle = document.getElementById('input-title');
+      const inputMessage = document.getElementById('input-message');
+      const colorPickerRow = document.getElementById('color-picker-row');
+      const btnCancelAdd = document.getElementById('btn-cancel-add');
+
+      const finaleModal = document.getElementById('finale-modal');
+      const btnCloseFinale = document.getElementById('btn-close-finale');
+
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toastEl.classList.remove('show');
+        }, 2500);
+      }
+
+      function updateProgressUI() {
+        const total = cranesData.length;
+        const openedCount = cranesData.filter(c => openedIds.has(c.id)).length;
+        progressText.textContent = `Đã mở ${openedCount}/${total} cánh hạc`;
+      }
+
+      function openWishModal(index) {
+        currentModalIndex = (index + cranesData.length) % cranesData.length;
+        const item = cranesData[currentModalIndex];
+        if (!item) return;
+
+        const badgeIcon = item.category === 'Kỷ Niệm Nhỏ'
+          ? '🌙'
+          : (item.category === 'Món Quà Tinh Thần' ? '🎁' : '✨');
+
+        wishBadge.textContent = `${badgeIcon} ${item.category}`;
+        wishIndexEl.textContent = `Hạc #${currentModalIndex + 1} / ${cranesData.length}`;
+        wishTitle.textContent = item.title;
+        wishMessage.textContent = item.message;
+
+        wishModal.classList.add('open');
+        wishModal.setAttribute('aria-hidden', 'false');
+        SoundEngine.playCraneChime(currentModalIndex);
+
+        if (!openedIds.has(item.id)) {
+          openedIds.add(item.id);
+          saveJSON(STORAGE_KEYS.OPENED_IDS, Array.from(openedIds));
+          const node = craneNodes[currentModalIndex];
+          if (node) node.el.classList.add('is-opened');
+          updateProgressUI();
+        }
+      }
+
+      function closeWishModal() {
+        wishModal.classList.remove('open');
+        wishModal.setAttribute('aria-hidden', 'true');
+
+        const allOpened = cranesData.length > 0 && cranesData.every(c => openedIds.has(c.id));
+        if (allOpened && !finaleShown) {
+          finaleShown = true;
+          setTimeout(openFinaleModal, 420);
+        }
+      }
+
+      function openFinaleModal() {
+        finaleModal.classList.add('open');
+        finaleModal.setAttribute('aria-hidden', 'false');
+        SoundEngine.playFinaleChord();
+        for (let i = 0; i < 4; i++) {
+          setTimeout(() => {
+            spawnSparkleBurst(
+              window.innerWidth * (0.2 + Math.random() * 0.6),
+              window.innerHeight * (0.25 + Math.random() * 0.4),
+              30
+            );
+          }, i * 240);
+        }
+      }
+
+      function closeFinaleModal() {
+        finaleModal.classList.remove('open');
+        finaleModal.setAttribute('aria-hidden', 'true');
+      }
+
+      btnPrevWish.addEventListener('click', () => openWishModal(currentModalIndex - 1));
+      btnNextWish.addEventListener('click', () => openWishModal(currentModalIndex + 1));
+      btnCloseWish.addEventListener('click', closeWishModal);
+      wishModal.addEventListener('click', (e) => {
+        if (e.target === wishModal) closeWishModal();
+      });
+
+      btnCloseFinale.addEventListener('click', closeFinaleModal);
+      finaleModal.addEventListener('click', (e) => {
+        if (e.target === finaleModal) closeFinaleModal();
+      });
+
+      progressPill.addEventListener('click', () => {
+        const allOpened = cranesData.length > 0 && cranesData.every(c => openedIds.has(c.id));
+        if (allOpened) {
+          openFinaleModal();
+        } else {
+          const remain = cranesData.filter(c => !openedIds.has(c.id)).length;
+          showToast(`Còn ${remain} cánh hạc chưa mở để thắp sáng Bầu Trời Ngàn Hạc ✨`);
+        }
+      });
+
+      function initColorPicker() {
+        colorPickerRow.innerHTML = '';
+        PAPER_PRESETS.forEach(preset => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'color-chip' + (preset.id === selectedPaperId ? ' selected' : '');
+          chip.title = preset.label;
+          chip.style.background = preset.swatch;
+          chip.addEventListener('click', () => {
+            selectedPaperId = preset.id;
+            colorPickerRow.querySelectorAll('.color-chip').forEach(c => c.classList.remove('selected'));
+            chip.classList.add('selected');
+          });
+          colorPickerRow.appendChild(chip);
+        });
+      }
+
+      function openAddModal() {
+        setSettingsOpen(false);
+        addModal.classList.add('open');
+        addModal.setAttribute('aria-hidden', 'false');
+        setTimeout(() => inputTitle.focus(), 180);
+      }
+
+      function closeAddModal() {
+        addModal.classList.remove('open');
+        addModal.setAttribute('aria-hidden', 'true');
+      }
+
+      btnOpenAdd.addEventListener('click', openAddModal);
+      btnCancelAdd.addEventListener('click', closeAddModal);
+      addModal.addEventListener('click', (e) => {
+        if (e.target === addModal) closeAddModal();
+      });
+
+      addForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const title = inputTitle.value.trim();
+        const message = inputMessage.value.trim();
+        const category = inputCategory.value;
+        if (!title || !message) return;
+
+        const newCrane = {
+          id: 'custom_' + Date.now(),
+          category,
+          title,
+          message,
+          paper: selectedPaperId
+        };
+
+        customCranes.push(newCrane);
+        saveJSON(STORAGE_KEYS.CUSTOM_CRANES, customCranes);
+        cranesData = [...DEFAULT_CRANES, ...customCranes];
+        finaleShown = false;
+
+        renderCranes();
+        closeAddModal();
+        addForm.reset();
+
+        SoundEngine.playWindChime();
+        spawnSparkleBurst(window.innerWidth * 0.5, window.innerHeight * 0.45, 32);
+        showToast(`Đã treo cánh hạc "${title}" lên vòng xoay 🕊`);
+      });
+
+      /* Nhấn Escape để đóng Setting và mọi modal */
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          setSettingsOpen(false);
+          if (wishModal.classList.contains('open')) closeWishModal();
+          if (addModal.classList.contains('open')) closeAddModal();
+          if (finaleModal.classList.contains('open')) closeFinaleModal();
+        }
+      });
+
+      /* ========================================================================
+         9. KHỞI TẠO ỨNG DỤNG KHI TẢI XONG TRANG
+         ======================================================================== */
+      window.addEventListener('resize', resizeSkyCanvas);
+
+      window.onload = function () {
+        const savedTheme = loadJSON(STORAGE_KEYS.THEME, 'warm');
+        applyTheme(savedTheme, true);
+        resizeSkyCanvas();
+        initGarlands();
+        initColorPicker();
+        initRomanticPlaylist();
+        renderCranes();
+
+        if (cranesData.length > 0 && cranesData.every(c => openedIds.has(c.id))) {
+          finaleShown = true;
+        }
+
+        lastFrameTime = performance.now();
+        requestAnimationFrame(animateLoop);
+      };
+    })();
+  </script>
+</body>
+</html>
